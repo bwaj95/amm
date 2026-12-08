@@ -44,4 +44,3 @@ pub const VAULT_A_SEED: &[u8] = b"vault_a";
 
 #[constant]
 pub const VAULT_B_SEED: &[u8] = b"vault_b";
-
