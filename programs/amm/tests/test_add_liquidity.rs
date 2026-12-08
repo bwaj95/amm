@@ -1,21 +1,13 @@
-use ::amm::{
-    self as amm_protocol, state::protocol_config, utils::calculate_add_liquidity, MINIMUM_LIQUIDITY,
-};
+use ::amm::{self as amm_protocol, utils::calculate_add_liquidity, MINIMUM_LIQUIDITY};
 use anchor_spl::associated_token::get_associated_token_address;
 
 use crate::{
     amm::{
-        accounts::{ata, mint, pool, token_account},
+        accounts::{mint, token_account},
         fixtures::{
-            add_liquidity_as_user, derive_user_pool_accounts, fund_tokens_to_user,
-            pool_reserves_snapshot, setup_initialized_pool,
+            add_liquidity_as_user, fund_tokens_to_user, pool_reserves_snapshot,
+            setup_initialized_pool,
         },
-        mint_tokens::mint_tokens,
-        pdas::{
-            find_locked_lp_token_pda, find_lp_mint_pda, find_mint_pda, find_pool_pda,
-            find_protocol_config_pda,
-        },
-        structs::InitializedPoolStruct,
     },
     common::context::TestContext,
 };
@@ -33,6 +25,8 @@ pub fn test_add_balanced_liquidity_success() {
         500_000_000_000_u64,
         10_000_000_000_u64,
         40_000_000_000_u64,
+        10_000_000_u64,
+        i64::MAX,
     )
     .unwrap();
 
@@ -113,6 +107,8 @@ pub fn test_add_unbalanced_liquidity_excess_b() {
         500_000_000_000_u64,
         10_000_000_000_u64,
         40_000_000_000_u64,
+        10_000_000_u64,
+        i64::MAX,
     )
     .unwrap();
 
